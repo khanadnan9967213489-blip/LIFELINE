@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request Blood — LifeLine</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="../index.html" class="brand">🩸 Life<span>Line</span></a>
+    <nav class="nav-links">
+      <a href="camps.html">Blood Camps</a>
+      <a href="hospitals.html">Find Blood</a>
+      <a href="request-blood.html" class="active">Request Blood</a>
+      <a href="sos.html" class="nav-sos">🚨 SOS</a>
+      <div class="staff-menu">
+        <button class="staff-toggle" id="staffToggle" title="Staff portals" aria-label="Staff portals">🔐</button>
+        <div class="staff-dropdown" id="staffDropdown">
+          <span class="staff-note">Staff access only</span>
+          <a href="camp-staff.html">🏕️ Camp Staff</a>
+          <a href="hospital-portal.html">🏥 Hospital Portal</a>
+          <a href="manage-camps.html">➕ Manage Camps</a>
+          <a href="admin-dashboard.html">🛠️ Admin</a>
+        </div>
+      </div>
+      <a href="donor-register.html" class="btn btn-primary nav-register">Register</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </header>
+
+  <main class="container narrow">
+    <section class="page-head">
+      <h1>Request Blood</h1>
+      <p>Hospitals and patients submit requests here. We match them against donors
+         and live inventory using real transfusion-compatibility rules.</p>
+    </section>
+
+    <form id="requestForm" class="form-card">
+      <label>Patient Name <input type="text" name="patientName" required /></label>
+      <label>Contact Phone <input type="tel" name="phone" pattern="[0-9]{10}" required /></label>
+      <label>Patient Blood Group
+        <select name="bloodGroup" id="reqBloodGroup" required></select>
+      </label>
+      <label>Units Needed <input type="number" name="units" min="1" max="20" value="1" required /></label>
+      <label>Hospital
+        <select name="hospitalId" id="reqHospital" required></select>
+      </label>
+      <label>Urgency
+        <select name="urgency" required>
+          <option value="normal">Normal</option>
+          <option value="urgent">Urgent (within 24h)</option>
+          <option value="critical">Critical (right now)</option>
+        </select>
+      </label>
+      <label>Notes <textarea name="notes" rows="2" placeholder="Surgery date, condition..."></textarea></label>
+      <button type="submit" class="btn btn-primary btn-block">Submit Request</button>
+    </form>
+
+    <section class="panel"><h2>✅ Matched Donors &amp; Stock</h2><div id="matchResults"></div></section>
+  </main>
+
+  <footer class="footer">
+    <p>LifeLine · Mumbai Blood Donation Network</p>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/compatibility.js"></script>
+  <script src="../js/seed.js"></script>
+  <script src="../js/map.js"></script>
+  <script src="../js/pages/request.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/cloud-sync.js"></script>
+  <script src="../js/server-sync.js"></script>
+</body>
+</html>

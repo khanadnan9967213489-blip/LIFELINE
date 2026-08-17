@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Camps — LifeLine</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body data-role="admin">
+  <header class="navbar">
+    <a href="../index.html" class="brand">🩸 Life<span>Line</span></a>
+    <nav class="nav-links">
+      <a href="camps.html">Blood Camps</a>
+      <a href="hospitals.html">Find Blood</a>
+      <div class="staff-menu">
+        <button class="staff-toggle" id="staffToggle" title="Staff portals" aria-label="Staff portals">🔐</button>
+        <div class="staff-dropdown" id="staffDropdown">
+          <span class="staff-note">Staff access only</span>
+          <a href="camp-staff.html">🏕️ Camp Staff</a>
+          <a href="hospital-portal.html">🏥 Hospital Portal</a>
+          <a href="manage-camps.html" class="active">➕ Manage Camps</a>
+          <a href="admin-dashboard.html">🛠️ Admin</a>
+        </div>
+      </div>
+      <a href="donor-register.html" class="btn btn-primary nav-register">Register</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <span class="eyebrow">Organizer tools</span>
+      <h1>🏕️ Manage Blood Camps</h1>
+      <p>Add a new donation camp anywhere in Mumbai — type the address and we'll
+         pin it on Google Maps automatically. New camps appear instantly on the public camp finder.</p>
+    </section>
+
+    <div class="portal-grid">
+      <form id="campForm" class="form-card">
+        <h3>➕ Add New Camp</h3>
+        <label>Camp Name <input type="text" name="name" placeholder="e.g. Juhu Beach Sunday Drive" required /></label>
+        <label>Organizer <input type="text" name="organizer" placeholder="e.g. Rotary Club Juhu" required /></label>
+        <label>Venue <input type="text" id="campVenue" name="venue" placeholder="e.g. Juhu Beach Parking Lot" required /></label>
+        <label>Area <input type="text" id="campArea" name="area" placeholder="e.g. Juhu" required /></label>
+        <label>Date <input type="date" name="date" required /></label>
+        <label>Timings <input type="text" name="time" placeholder="e.g. 9:00 AM – 4:00 PM" value="9:00 AM – 4:00 PM" required /></label>
+
+        <div class="geo-row">
+          <label>Latitude <input type="number" step="any" name="lat" id="campLat" placeholder="auto" /></label>
+          <label>Longitude <input type="number" step="any" name="lng" id="campLng" placeholder="auto" /></label>
+        </div>
+        <button type="button" id="geocodeBtn" class="btn btn-outline">📍 Detect Coordinates from Address</button>
+        <p id="geoStatus" class="muted small"></p>
+
+        <button type="submit" class="btn btn-primary btn-block">Publish Camp</button>
+      </form>
+
+      <section class="panel">
+        <h2>📋 Scheduled Camps (<span id="campCount">0</span>)</h2>
+        <div id="manageCampList"><!-- filled by manage-camps.js --></div>
+      </section>
+    </div>
+
+    <section class="panel hidden" id="notifyPanel">
+      <h2>📲 Notify Donors on WhatsApp</h2>
+      <p class="muted" id="notifySummary"></p>
+      <div id="notifyActions" class="panel-actions"></div>
+      <div id="notifyList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>LifeLine · Mumbai Blood Donation Network</p>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/seed.js"></script>
+  <script src="../js/map.js"></script>
+  <script src="../js/pages/manage-camps.js"></script>
+  <script src="../js/notify.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/cloud-sync.js"></script>
+  <script src="../js/server-sync.js"></script>
+</body>
+</html>

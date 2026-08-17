@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donor Registration — LifeLine</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="../index.html" class="brand">🩸 Life<span>Line</span></a>
+    <nav class="nav-links">
+      <a href="camps.html">Blood Camps</a>
+      <a href="hospitals.html">Find Blood</a>
+      <a href="request-blood.html">Request Blood</a>
+      <a href="sos.html" class="nav-sos">🚨 SOS</a>
+      <div class="staff-menu">
+        <button class="staff-toggle" id="staffToggle" title="Staff portals" aria-label="Staff portals">🔐</button>
+        <div class="staff-dropdown" id="staffDropdown">
+          <span class="staff-note">Staff access only</span>
+          <a href="camp-staff.html">🏕️ Camp Staff</a>
+          <a href="hospital-portal.html">🏥 Hospital Portal</a>
+          <a href="manage-camps.html">➕ Manage Camps</a>
+          <a href="admin-dashboard.html">🛠️ Admin</a>
+        </div>
+      </div>
+      <a href="donor-register.html" class="btn btn-primary nav-register active">Register</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </header>
+
+  <main class="container narrow">
+    <section class="page-head">
+      <h1>Register as a Blood Donor</h1>
+      <p>Register once — get eligibility tracking, camp invites, badges and SOS alerts.</p>
+    </section>
+
+    <form id="donorForm" class="form-card">
+      <label>Full Name <input type="text" name="name" required /></label>
+      <label>Phone (WhatsApp) <input type="tel" name="phone" pattern="[0-9]{10}" placeholder="10-digit mobile" required /></label>
+      <label>Blood Group
+        <select name="bloodGroup" id="donorBloodGroup" required></select>
+      </label>
+      <label>Date of Birth <input type="date" name="dob" required /></label>
+      <label>Gender
+        <select name="gender" required>
+          <option value="">Select...</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Area in Mumbai <input type="text" name="area" placeholder="e.g. Andheri West" required /></label>
+      <label>Last Donation Date (optional) <input type="date" name="lastDonation" /></label>
+      <label class="checkbox"><input type="checkbox" name="consent" required />
+        I confirm I am 18–65, weigh 45kg+ and am fit to donate</label>
+      <label class="checkbox"><input type="checkbox" name="whatsappAlerts" checked />
+        📲 Send me WhatsApp alerts when a new camp opens in my area</label>
+      <label class="checkbox"><input type="checkbox" name="deviceAlerts" checked />
+        🔔 Also send instant alerts to this device (no setup needed)</label>
+      <button type="submit" class="btn btn-primary btn-block">Register as Donor</button>
+    </form>
+
+    <div id="donorResult"></div>
+  </main>
+
+  <footer class="footer">
+    <p>LifeLine · Mumbai Blood Donation Network</p>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/compatibility.js"></script>
+  <script src="../js/seed.js"></script>
+  <script src="../js/pages/donor.js"></script>
+  <script src="../js/notify.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/cloud-sync.js"></script>
+  <script src="../js/server-sync.js"></script>
+</body>
+</html>

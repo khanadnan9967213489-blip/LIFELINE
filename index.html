@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LifeLine — Mumbai's Live Blood Network</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Shared Navbar -->
+  <header class="navbar">
+    <a href="index.html" class="brand">🩸 Life<span>Line</span></a>
+    <nav class="nav-links">
+      <a href="pages/camps.html">Blood Camps</a>
+      <a href="pages/hospitals.html">Find Blood</a>
+      <a href="pages/request-blood.html">Request Blood</a>
+      <a href="pages/sos.html" class="nav-sos">🚨 SOS</a>
+      <div class="staff-menu">
+        <button class="staff-toggle" id="staffToggle" title="Staff portals" aria-label="Staff portals">🔐</button>
+        <div class="staff-dropdown" id="staffDropdown">
+          <span class="staff-note">Staff access only</span>
+          <a href="pages/camp-staff.html">🏕️ Camp Staff</a>
+          <a href="pages/hospital-portal.html">🏥 Hospital Portal</a>
+          <a href="pages/manage-camps.html">➕ Manage Camps</a>
+          <a href="pages/admin-dashboard.html">🛠️ Admin</a>
+        </div>
+      </div>
+      <a href="pages/donor-register.html" class="btn btn-primary nav-register">Register</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </header>
+
+  <!-- Hero: split editorial layout -->
+  <section class="hero">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+
+    <div class="hero-grid container">
+      <div class="hero-copy">
+        <span class="chip reveal">📍 Live in Mumbai · <b id="chipUnits">–</b> units in stock</span>
+        <h1 class="reveal">Give blood.<br /><span class="grad-text">Give someone tomorrow.</span></h1>
+        <p class="reveal">One search shows you every blood camp in Mumbai, which hospital has
+          the blood you need right now — and the fastest way to get there.</p>
+        <div class="hero-actions reveal">
+          <a href="pages/camps.html" class="btn btn-primary btn-lg">🏕️ Find a Blood Camp</a>
+          <a href="pages/hospitals.html" class="btn btn-ghost btn-lg">Find Blood Near Me →</a>
+        </div>
+        <div class="hero-mini-stats reveal">
+          <div><b data-count="donors">0</b><span>donors registered</span></div>
+          <div><b data-count="units">0</b><span>units live</span></div>
+          <div><b data-count="hospitals">0</b><span>hospitals</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="hero-img-frame" id="tiltCard">
+          <img src="assets/img/hero.png" alt="Blood donation illustration" />
+        </div>
+        <div class="float-card float-card-a">
+          <span class="dot dot-green"></span> O+ in stock · <b id="floatStock">–</b> units citywide
+        </div>
+        <div class="float-card float-card-b">
+          🚨 SOS alerts reach donors in <b>seconds</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live blood availability ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker" id="ticker"><!-- filled by home.js --></div>
+  </div>
+
+  <!-- How it works -->
+  <section class="container section-head reveal">
+    <span class="eyebrow">How it works</span>
+    <h2>Three steps between you and a life saved</h2>
+  </section>
+  <section class="container steps">
+    <div class="step reveal">
+      <span class="step-num">01</span>
+      <h3>Register once</h3>
+      <p>30 seconds. Your blood group, area and eligibility — tracked automatically with the 90-day rule.</p>
+    </div>
+    <div class="step-arrow reveal">→</div>
+    <div class="step reveal">
+      <span class="step-num">02</span>
+      <h3>Get matched</h3>
+      <p>Hospital requests are matched against you using real transfusion-compatibility rules — no spam, only matches.</p>
+    </div>
+    <div class="step-arrow reveal">→</div>
+    <div class="step reveal">
+      <span class="step-num">03</span>
+      <h3>Show up &amp; save lives</h3>
+      <p>Find your nearest camp, get Google Maps directions, earn badges. One donation can save up to three lives.</p>
+    </div>
+  </section>
+
+  <!-- Bento features -->
+  <section class="container section-head reveal">
+    <span class="eyebrow">Everything in one place</span>
+    <h2>Built like a real blood network, not a form</h2>
+  </section>
+  <section class="container bento" id="featureCards"><!-- filled by home.js --></section>
+
+  <!-- Next camp spotlight -->
+  <section class="container">
+    <div class="spotlight reveal">
+      <div class="spotlight-tag">⏭ Next blood camp</div>
+      <div id="nextCampCard" class="camp-card"><!-- filled by home.js --></div>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section class="cta-band reveal">
+    <div class="container cta-inner">
+      <h2>Your blood type is someone's <span class="grad-text-light">only hope</span>.</h2>
+      <p>Join <b id="ctaDonors">–</b> Mumbaikars already on the network.</p>
+      <div class="hero-actions">
+        <a href="pages/donor-register.html" class="btn btn-primary btn-lg">Become a Donor</a>
+        <a href="pages/sos.html" class="btn btn-ghost btn-lg">🚨 Emergency SOS</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>🩸 LifeLine · Mumbai Blood Donation Network · Made with ❤️ for Mumbai</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/compatibility.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/pages/home.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/cloud-sync.js"></script>
+  <script src="js/server-sync.js"></script>
+</body>
+</html>

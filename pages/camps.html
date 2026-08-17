@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Camps — LifeLine</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="../index.html" class="brand">🩸 Life<span>Line</span></a>
+    <nav class="nav-links">
+      <a href="camps.html" class="active">Blood Camps</a>
+      <a href="hospitals.html">Find Blood</a>
+      <a href="request-blood.html">Request Blood</a>
+      <a href="sos.html" class="nav-sos">🚨 SOS</a>
+      <div class="staff-menu">
+        <button class="staff-toggle" id="staffToggle" title="Staff portals" aria-label="Staff portals">🔐</button>
+        <div class="staff-dropdown" id="staffDropdown">
+          <span class="staff-note">Staff access only</span>
+          <a href="camp-staff.html">🏕️ Camp Staff</a>
+          <a href="hospital-portal.html">🏥 Hospital Portal</a>
+          <a href="manage-camps.html">➕ Manage Camps</a>
+          <a href="admin-dashboard.html">🛠️ Admin</a>
+        </div>
+      </div>
+      <a href="donor-register.html" class="btn btn-primary nav-register">Register</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <h1>Upcoming Blood Donation Camps</h1>
+      <p>Want to donate? Find the nearest camp in Mumbai, see timings, and register your interest.</p>
+      <div class="filters">
+        <select id="areaFilter">
+          <option value="all">All Mumbai Areas</option>
+        </select>
+        <input type="text" id="campSearch" placeholder="Search by area or organizer..." />
+        <button id="nearestBtn" class="btn btn-outline">📍 Nearest Camp</button>
+      </div>
+    </section>
+
+    <section id="campList" class="camp-grid"><!-- filled by camps.js --></section>
+  </main>
+
+  <footer class="footer">
+    <p>LifeLine · Mumbai Blood Donation Network</p>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/seed.js"></script>
+  <script src="../js/map.js"></script>
+  <script src="../js/pages/camps.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/cloud-sync.js"></script>
+  <script src="../js/server-sync.js"></script>
+</body>
+</html>

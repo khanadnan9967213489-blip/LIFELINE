@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — LifeLine</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body data-role="admin">
+  <header class="navbar">
+    <a href="../index.html" class="brand">🩸 Life<span>Line</span></a>
+    <nav class="nav-links">
+      <a href="camps.html">Blood Camps</a>
+      <a href="hospitals.html">Find Blood</a>
+      <div class="staff-menu">
+        <button class="staff-toggle" id="staffToggle" title="Staff portals" aria-label="Staff portals">🔐</button>
+        <div class="staff-dropdown" id="staffDropdown">
+          <span class="staff-note">Staff access only</span>
+          <a href="camp-staff.html">🏕️ Camp Staff</a>
+          <a href="hospital-portal.html">🏥 Hospital Portal</a>
+          <a href="manage-camps.html">➕ Manage Camps</a>
+          <a href="admin-dashboard.html" class="active">🛠️ Admin</a>
+        </div>
+      </div>
+      <a href="donor-register.html" class="btn btn-primary nav-register">Register</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <h1>🛠️ Admin — Live Inventory Board</h1>
+      <p>Network-wide stock, expiry tracking, SOS alerts and camp performance in one place.</p>
+    </section>
+
+    <section class="stat-row" id="adminStats"><!-- filled by admin.js --></section>
+
+    <section class="panel">
+      <h2>🩸 Network Inventory (by blood group)</h2>
+      <div id="inventoryBoard"></div>
+    </section>
+
+    <section class="panel">
+      <h2>⏳ Expiring Soon (prevent waste)</h2>
+      <div id="expiryBoard"></div>
+    </section>
+
+    <section class="panel">
+      <h2>📥 Blood Requests — open, approve &amp; notify</h2>
+      <div id="adminRequests"></div>
+    </section>
+
+    <section class="panel">
+      <h2>🚨 Active SOS Alerts</h2>
+      <div id="adminSosList"></div>
+    </section>
+
+    <section class="panel">
+      <h2>🏕️ Camp Performance</h2>
+      <div id="campPerformance"></div>
+      <div class="panel-actions">
+        <a class="btn btn-primary" href="manage-camps.html">➕ Add New Camp</a>
+        <button class="btn btn-remove" id="resetDbBtn">🔄 Reset Demo Data</button>
+        <span class="tag tag-muted" id="dbMode">DB: local (offline)</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>LifeLine · Mumbai Blood Donation Network</p>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/compatibility.js"></script>
+  <script src="../js/seed.js"></script>
+  <script src="../js/request-actions.js"></script>
+  <script src="../js/pages/admin.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/cloud-sync.js"></script>
+  <script src="../js/server-sync.js"></script>
+</body>
+</html>

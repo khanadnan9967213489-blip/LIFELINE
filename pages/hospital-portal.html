@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Portal — LifeLine</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body data-role="hospital">
+  <header class="navbar">
+    <a href="../index.html" class="brand">🩸 Life<span>Line</span></a>
+    <nav class="nav-links">
+      <a href="camps.html">Blood Camps</a>
+      <a href="hospitals.html">Find Blood</a>
+      <div class="staff-menu">
+        <button class="staff-toggle" id="staffToggle" title="Staff portals" aria-label="Staff portals">🔐</button>
+        <div class="staff-dropdown" id="staffDropdown">
+          <span class="staff-note">Staff access only</span>
+          <a href="camp-staff.html">🏕️ Camp Staff</a>
+          <a href="hospital-portal.html" class="active">🏥 Hospital Portal</a>
+          <a href="manage-camps.html">➕ Manage Camps</a>
+          <a href="admin-dashboard.html">🛠️ Admin</a>
+        </div>
+      </div>
+      <a href="donor-register.html" class="btn btn-primary nav-register">Register</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <h1>🏥 Hospital Portal</h1>
+      <p>Hospitals submit blood requests, view matched donors, and initiate
+         inter-hospital blood transfers.</p>
+    </section>
+
+    <div class="portal-grid">
+      <section class="panel">
+        <h2>📥 Incoming Requests</h2>
+        <div id="incomingRequests"><!-- filled by hospital-portal.js --></div>
+      </section>
+      <section class="panel">
+        <h2>🔁 Inter-Hospital Transfer</h2>
+        <form id="transferForm">
+          <label>Blood Group <select name="bloodGroup" id="transferGroup" required></select></label>
+          <label>Units <input type="number" name="units" min="1" required /></label>
+          <label>Transfer To Hospital <select name="toHospitalId" id="transferTo" required></select></label>
+          <button type="submit" class="btn btn-primary btn-block">Request Transfer</button>
+        </form>
+        <div id="transferList"></div>
+      </section>
+      <section class="panel">
+        <h2>📦 My Inventory</h2>
+        <div id="myInventory"><!-- filled by hospital-portal.js --></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>LifeLine · Mumbai Blood Donation Network</p>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/compatibility.js"></script>
+  <script src="../js/seed.js"></script>
+  <script src="../js/request-actions.js"></script>
+  <script src="../js/pages/hospital-portal.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/cloud-sync.js"></script>
+  <script src="../js/server-sync.js"></script>
+</body>
+</html>
